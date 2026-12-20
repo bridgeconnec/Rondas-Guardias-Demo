@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#003865" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Control de Rondas | Empresa Demo</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ===================================================================
+         ENCABEZADO SUPERIOR
+    ==================================================================== -->
+    <header class="topbar no-print">
+      <div class="topbar__info">
+        <div class="topbar__badge">
+          <span class="status-dot" id="header-status-dot"></span>
+          <span id="header-company">Empresa Demo</span>
+        </div>
+        <h1 class="topbar__title" id="header-site">Edificio Corporativo Centro</h1>
+      </div>
+
+      <div class="topbar__actions">
+        <span class="topbar__clock" id="live-clock">00:00:00</span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="open-settings-btn"
+          aria-label="Configuración"
+          title="Configuración Demo"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         CONTENIDO PRINCIPAL (VISTAS POR PESTAÑA)
+    ==================================================================== -->
+    <main class="app-main">
+      <!-- VISTA 1: TURNO Y GPS -->
+      <section class="view is-active" id="view-turno">
+        <div class="card shift-card">
+          <div class="shift-card__header">
+            <div>
+              <span class="label-sm">Guardia de Turno</span>
+              <h2 class="guard-name" id="display-guard-name">Carlos Muñoz</h2>
+            </div>
+            <span class="pill pill--idle" id="shift-pill">Fuera de Turno</span>
+          </div>
+
+          <div class="timer-box">
+            <span class="label-sm">Tiempo en servicio</span>
+            <div class="timer-value" id="shift-timer">00:00:00</div>
+            <p class="timer-meta" id="shift-start-text">Sin marcaje de ingreso</p>
+          </div>
+
+          <div class="gps-box">
+            <div class="gps-box__row">
+              <span class="label-sm">Ubicación GPS</span>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="gps-link is-hidden"
+                id="gps-map-link"
+              >
+                Ver en Maps ↗
+              </a>
+            </div>
+            <p class="gps-coords" id="gps-coords-text">Esperando captura de ubicación...</p>
+            <div class="gps-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-get-gps">
+                Capturar GPS Real
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-demo-gps">
+                Usar GPS Demo (Santiago)
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--primary btn--lg btn--full" id="btn-toggle-shift">
+            Iniciar Turno Ahora
+          </button>
+        </div>
+
+        <!-- Resumen rápido -->
+        <div class="summary-grid">
+          <div class="summary-tile">
+            <span class="summary-tile__num" id="stat-rounds">0 / 4</span>
+            <span class="summary-tile__label">Puntos de Ronda</span>
+          </div>
+          <div class="summary-tile">
+            <span class="summary-tile__num" id="stat-incidents">0</span>
+            <span class="summary-tile__label">Novedades</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: RONDAS QR + FOTO -->
+      <section class="view" id="view-rondas">
+        <div class="card">
+          <div class="progress-header">
+            <div>
+              <h2 class="section-title">Puntos de Control</h2>
+              <p class="section-sub">Escanea el QR o selecciona el punto para registrar foto en vivo.</p>
+            </div>
+            <span class="progress-badge" id="rounds-progress-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="rounds-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="checkpoints-list" id="checkpoints-list">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </section>
+
+      <!-- VISTA 3: REPORTE DE NOVEDADES -->
+      <section class="view" id="view-novedad">
+        <div class="card">
+          <h2 class="section-title">Reportar Novedad / Incidente</h2>
+          <p class="section-sub">Registra anomalías y alerta al supervisor por WhatsApp al instante.</p>
+
+          <form id="incident-form" class="form-stack">
+            <div class="field">
+              <label class="label-sm">Categoría</label>
+              <div class="chip-grid" id="category-chips">
+                <button type="button" class="chip is-selected" data-val="Puerta / Reja abierta">Puerta / Reja abierta</button>
+                <button type="button" class="chip" data-val="Falla iluminación / CCTV">Falla luz / CCTV</button>
+                <button type="button" class="chip" data-val="Vehículo sospechoso">Vehículo sospechoso</button>
+                <button type="button" class="chip" data-val="Acceso no autorizado">Acceso no autorizado</button>
+                <button type="button" class="chip" data-val="Novedad operativa">Otra novedad</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label-sm">Nivel de Prioridad</label>
+              <div class="priority-row" id="priority-buttons">
+                <button type="button" class="prio-btn" data-val="Baja">Baja</button>
+                <button type="button" class="prio-btn is-selected" data-val="Media">Media</button>
+                <button type="button" class="prio-btn prio-btn--high" data-val="Alta">Alta (Urgente)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="incident-desc" class="label-sm">Detalle de lo ocurrido</label>
+              <textarea
+                id="incident-desc"
+                rows="3"
+                placeholder="Describe brevemente el incidente, sector y acción tomada..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label class="label-sm">Fotografía de respaldo (opcional)</label>
+              <div class="photo-actions">
+                <label class="btn btn--secondary btn--sm">
+                  Tomar Foto en Vivo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    id="incident-photo-input"
+                    hidden
+                  />
+                </label>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-incident-demo-photo">
+                  Generar Foto Demo
+                </button>
+              </div>
+              <div class="photo-preview is-hidden" id="incident-photo-preview-wrap">
+                <img id="incident-photo-preview" alt="Vista previa novedad" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--danger btn--lg btn--full">
+              Guardar y Alertar por WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Novedades Registradas</h3>
+          <div id="incidents-history" class="history-list">
+            <p class="empty-msg">No hay novedades registradas en este turno.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: REPORTE DIARIO A4 (PDF) -->
+      <section class="view" id="view-reporte">
+        <div class="report-actions no-print">
+          <button type="button" class="btn btn--primary" id="btn-print-pdf">
+            Imprimir / Guardar PDF
+          </button>
+          <button type="button" class="btn btn--wa" id="btn-wa-summary">
+            Enviar Resumen WhatsApp
+          </button>
+        </div>
+
+        <article class="report-sheet" id="report-sheet">
+          <header class="report-header">
+            <div>
+              <span class="report-eyebrow">INFORME OPERATIVO DE TURNO</span>
+              <h2 id="rep-company">Empresa Demo</h2>
+              <p id="rep-site">Edificio Corporativo Centro</p>
+            </div>
+            <div class="report-date">
+              <strong id="rep-date">--/--/----</strong>
+              <span>Folio #<span id="rep-folio">0001</span></span>
+            </div>
+          </header>
+
+          <section class="report-meta-grid">
+            <div><span>Guardia:</span> <strong id="rep-guard">Carlos Muñoz</strong></div>
+            <div><span>Estado Turno:</span> <strong id="rep-status">Fuera de Turno</strong></div>
+            <div><span>Inicio:</span> <strong id="rep-start">--:--</strong></div>
+            <div><span>Término:</span> <strong id="rep-end">En curso</strong></div>
+            <div class="report-meta-full"><span>GPS Ingreso:</span> <strong id="rep-gps">No registrado</strong></div>
+          </section>
+
+          <section class="report-block">
+            <h3>1. Cumplimiento de Rondas</h3>
+            <div id="rep-rounds-container">
+              <p class="empty-msg">Aún no se registran rondas.</p>
+            </div>
+          </section>
+
+          <section class="report-block">
+            <h3>2. Registro de Novedades e Incidentes</h3>
+            <div id="rep-incidents-container">
+              <p class="empty-msg">Sin novedades registradas durante el turno.</p>
+            </div>
+          </section>
+
+          <footer class="report-footer">
+            <span>Plataforma tecnológica operada por <strong>BridgeConnect SPA</strong></span>
+            <span>Documento generado automáticamente con respaldo horario y GPS</span>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         NAVEGACIÓN INFERIOR (MOBILE-FIRST)
+    ==================================================================== -->
+    <nav class="bottom-nav no-print" aria-label="Navegación principal">
+      <button type="button" class="tab-btn is-active" data-target="view-turno">
+        <span class="tab-icon">🕒</span>
+        <span>Turno</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="view-rondas">
+        <span class="tab-icon">📍</span>
+        <span>Rondas</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="view-novedad">
+        <span class="tab-icon">⚠️</span>
+        <span>Novedad</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="view-reporte">
+        <span class="tab-icon">📄</span>
+        <span>Reporte</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: ESCANEO QR Y REGISTRO DE PUNTO DE RONDA
+  ====================================================================== -->
+  <div class="modal-backdrop is-hidden no-print" id="round-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="label-sm">Validación de Checkpoint</span>
+          <h3 id="modal-point-name">Punto de Control</h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-round-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="qr-scanner-box" id="qr-scanner-box">
+        <div class="qr-frame">
+          <div class="qr-laser"></div>
+          <span id="qr-code-label">QR-PT-01</span>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-simulate-qr">
+          Validar Código QR
+        </button>
+      </div>
+
+      <div class="field">
+        <label class="label-sm">Evidencia Fotográfica (con marca de agua)</label>
+        <div class="photo-actions">
+          <label class="btn btn--primary btn--sm">
+            Abrir Cámara
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              id="round-photo-input"
+              hidden
+            />
+          </label>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-round-demo-photo">
+            Foto Demo
+          </button>
+        </div>
+        <div class="photo-preview is-hidden" id="round-photo-preview-wrap">
+          <img id="round-photo-preview" alt="Foto del punto de ronda" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="round-note" class="label-sm">Observación del punto</label>
+        <input
+          type="text"
+          id="round-note"
+          placeholder="Ej. Sin novedad, portón cerrado con candado"
+        />
+      </div>
+
+      <button type="button" class="btn btn--primary btn--lg btn--full" id="btn-save-round">
+        Confirmar Punto de Ronda
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: CONFIGURACIÓN DEMO (WHATSAPP / EMPRESA / REINICIO)
+  ====================================================================== -->
+  <div class="modal-backdrop is-hidden no-print" id="settings-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="label-sm">Ajustes de Prueba</span>
+          <h3>Configuración Demo</h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-settings-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="settings-form" class="form-stack">
+        <div class="field">
+          <label for="cfg-company" class="label-sm">Nombre de la Empresa</label>
+          <input type="text" id="cfg-company" required />
+        </div>
+        <div class="field">
+          <label for="cfg-site" class="label-sm">Instalación / Cliente</label>
+          <input type="text" id="cfg-site" required />
+        </div>
+        <div class="field">
+          <label for="cfg-guard" class="label-sm">Nombre del Guardia</label>
+          <input type="text" id="cfg-guard" required />
+        </div>
+        <div class="field">
+          <label for="cfg-wa" class="label-sm">WhatsApp Supervisor (sin +)</label>
+          <input type="tel" id="cfg-wa" placeholder="Ej. 56912345678" required />
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          Guardar Configuración
+        </button>
+
+        <hr class="divider" />
+
+        <button type="button" class="btn btn--danger-outline btn--full" id="btn-reset-demo">
+          Reiniciar Datos del Turno (Doble toque)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div class="toast is-hidden no-print" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

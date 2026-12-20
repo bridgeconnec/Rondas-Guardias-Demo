@@ -1,0 +1,18 @@
+{
+  "name": "Control de Rondas - Empresa Demo",
+  "short_name": "Rondas Demo",
+  "description": "App PWA para control de turnos, rondas QR con foto y reporte de novedades. Desarrollada por BridgeConnect SPA.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#003865",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
